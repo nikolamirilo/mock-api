@@ -1,0 +1,435 @@
+basePath: /api
+definitions:
+  handler.ErrorResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: integer
+    type: object
+  model.Comment:
+    properties:
+      body:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      likeCount:
+        type: integer
+      postId:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  model.Like:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      postId:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  model.Message:
+    properties:
+      body:
+        type: string
+      id:
+        type: integer
+      read:
+        type: boolean
+      recipientId:
+        type: integer
+      senderId:
+        type: integer
+      sentAt:
+        type: string
+    type: object
+  model.Post:
+    properties:
+      commentCount:
+        type: integer
+      content:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      imageUrl:
+        type: string
+      likeCount:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      userId:
+        type: integer
+    type: object
+  model.User:
+    properties:
+      avatarUrl:
+        type: string
+      bio:
+        type: string
+      createdAt:
+        type: string
+      email:
+        type: string
+      followers:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+      username:
+        type: string
+      verified:
+        type: boolean
+    type: object
+info:
+  contact: {}
+  description: Social media mock API that serves the same dummy data as JSON, XML,
+    CSV or YAML.
+  title: Mock API
+  version: "1.0"
+paths:
+  /{format}/comments:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Comment'
+            type: array
+      summary: List comments
+      tags:
+      - comments
+  /{format}/comments/{id}:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Comment'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a comment by ID
+      tags:
+      - comments
+  /{format}/likes:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Like'
+            type: array
+      summary: List likes
+      tags:
+      - likes
+  /{format}/likes/{id}:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      - description: Like ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Like'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a like by ID
+      tags:
+      - likes
+  /{format}/messages:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Message'
+            type: array
+      summary: List messages
+      tags:
+      - messages
+  /{format}/messages/{id}:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Message'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a message by ID
+      tags:
+      - messages
+  /{format}/posts:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Post'
+            type: array
+      summary: List posts
+      tags:
+      - posts
+  /{format}/posts/{id}:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      - description: Post ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Post'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a post by ID
+      tags:
+      - posts
+  /{format}/users:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.User'
+            type: array
+      summary: List users
+      tags:
+      - users
+  /{format}/users/{id}:
+    get:
+      parameters:
+      - description: Response format
+        enum:
+        - json
+        - xml
+        - csv
+        - yaml
+        in: path
+        name: format
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      - application/xml
+      - text/csv
+      - application/yaml
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a user by ID
+      tags:
+      - users
+swagger: "2.0"

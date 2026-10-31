@@ -1,0 +1,85 @@
+package store
+
+import "github.com/nikolamirilo/mock-api/internal/model"
+
+func seedPosts() []model.Post {
+	return []model.Post{
+		{
+			ID:           1,
+			UserID:       1,
+			Content:      "Golden hour at the pier never disappoints.",
+			ImageURL:     "https://example.com/images/posts/1.jpg",
+			Tags:         []string{"photography", "sunset"},
+			LikeCount:    214,
+			CommentCount: 3,
+			CreatedAt:    timestamp(2024, 3, 2, 18, 45),
+		},
+		{
+			ID:           2,
+			UserID:       2,
+			Content:      "Just shipped a new feature to production on a Friday. Wish me luck.",
+			Tags:         []string{"programming", "devlife"},
+			LikeCount:    98,
+			CommentCount: 2,
+			CreatedAt:    timestamp(2024, 3, 8, 16, 20),
+		},
+		{
+			ID:           3,
+			UserID:       3,
+			Content:      "Slides from my talk on API design are now online.",
+			ImageURL:     "https://example.com/images/posts/3.jpg",
+			Tags:         []string{"api", "talks"},
+			LikeCount:    421,
+			CommentCount: 2,
+			CreatedAt:    timestamp(2024, 3, 11, 9, 0),
+		},
+		{
+			ID:           4,
+			UserID:       4,
+			Content:      "Tokyo's side streets are full of surprises.",
+			ImageURL:     "https://example.com/images/posts/4.jpg",
+			Tags:         []string{"travel", "japan"},
+			LikeCount:    305,
+			CommentCount: 1,
+			CreatedAt:    timestamp(2024, 3, 15, 12, 35),
+		},
+		{
+			ID:           5,
+			UserID:       5,
+			Content:      "15-minute garlic butter pasta. Recipe in the comments!",
+			ImageURL:     "https://example.com/images/posts/5.jpg",
+			Tags:         []string{"recipes", "pasta"},
+			LikeCount:    1203,
+			CommentCount: 2,
+			CreatedAt:    timestamp(2024, 3, 18, 19, 10),
+		},
+		{
+			ID:           6,
+			UserID:       6,
+			Content:      "Found a first pressing of my favourite album today.",
+			ImageURL:     "https://example.com/images/posts/6.jpg",
+			Tags:         []string{"vinyl", "music"},
+			LikeCount:    56,
+			CommentCount: 0,
+			CreatedAt:    timestamp(2024, 3, 21, 15, 55),
+		},
+		{
+			ID:           7,
+			UserID:       1,
+			Content:      "Testing a new 35mm lens this weekend. Any spots to recommend?",
+			Tags:         []string{"photography", "gear"},
+			LikeCount:    87,
+			CommentCount: 0,
+			CreatedAt:    timestamp(2024, 3, 23, 8, 30),
+		},
+		{
+			ID:           8,
+			UserID:       3,
+			Content:      "Reminder: document your APIs. Future you will thank you.",
+			Tags:         []string{"api", "documentation"},
+			LikeCount:    532,
+			CommentCount: 0,
+			CreatedAt:    timestamp(2024, 3, 27, 11, 15),
+		},
+	}
+}
