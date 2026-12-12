@@ -123,6 +123,8 @@ func TestSimulation(t *testing.T) {
 		{"invalid status", "/api/json/users?status=99", http.StatusBadRequest, "status must be", ""},
 		{"invalid delay", "/api/xml/users?delay=1h", http.StatusBadRequest, "<message>delay must be between", ""},
 		{"real 404 still works", "/api/json/users/999", http.StatusNotFound, "user 999 not found", ""},
+		{"secure route checks auth before simulating", "/secure/api/json/users?status=429", http.StatusUnauthorized, "missing credentials", ""},
+		{"simulation params are not list filters", "/api/json/users?delay=0&fail_rate=0", http.StatusOK, `"id": 1`, ""},
 	}
 
 	for _, tt := range tests {
