@@ -33,3 +33,11 @@ func (p Post) CSVRow() []string {
 		p.CreatedAt.Format(time.RFC3339),
 	}
 }
+
+// FieldValues lets a tags filter match any one of the post's tags.
+func (p Post) FieldValues(field string) ([]string, bool) {
+	if field == "tags" {
+		return p.Tags, true
+	}
+	return nil, false
+}

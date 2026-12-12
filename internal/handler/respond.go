@@ -25,15 +25,34 @@ func (e ErrorResponse) CSVRow() []string {
 	return []string{strconv.Itoa(e.Status), e.Message}
 }
 
-func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, items []T) {
+func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, c *store.Collection[T]) {
+	writeItems(w, r, name, itemName, c.All(), c.ID)
+}
+
+// writeItems writes a filtered, paged list. id returns an item's ID for cursor paging.
+func writeItems[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, all []T, id func(T) int) {
 	f, ok := format(w, r)
 	if !ok {
 		return
 	}
-	records := make([]render.Record, len(items))
-	for i, item := range items {
+	var zero T
+	q := r.URL.Query()
+	lq, err := parseListQuery(q, zero.CSVHeader())
+	if err != nil {
+		writeError(w, f, http.StatusBadRequest, err.Error())
+		return
+	}
+	items := filter(all, lq.filters)
+	page, links, nextCursor, err := paginate(items, lq, id, q)
+	if err != nil {
+		writeError(w, f, http.StatusBadRequest, err.Error())
+		return
+	}
+	records := make([]render.Record, len(page))
+	for i, item := range page {
 		records[i] = item
 	}
+	setPageHeaders(w, r, len(items), links, nextCursor)
 	writeHeader(w, f, http.StatusOK)
 	logWriteError(f.WriteList(w, name, itemName, records))
 }

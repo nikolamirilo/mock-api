@@ -1,10 +1,12 @@
 package server
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/nikolamirilo/mock-api/internal/store"
 )
@@ -100,4 +102,68 @@ func serve(h http.Handler, method, path string) *httptest.ResponseRecorder {
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, httptest.NewRequest(method, path, nil))
 	return rec
+}
+
+func TestSimulation(t *testing.T) {
+	srv := New(store.New(), nil)
+
+	tests := []struct {
+		name       string
+		path       string
+		status     int
+		contains   string
+		retryAfter string
+	}{
+		{"forced status json", "/api/json/users?status=503", http.StatusServiceUnavailable, `"message": "simulated service unavailable"`, ""},
+		{"forced status xml", "/api/xml/posts/1?status=500", http.StatusInternalServerError, "<status>500</status>", ""},
+		{"rate limit default retry", "/api/yaml/users?status=429", http.StatusTooManyRequests, "status: 429", "5"},
+		{"rate limit custom retry", "/api/csv/likes?status=429&retry_after=30", http.StatusTooManyRequests, "429,simulated too many requests", "30"},
+		{"fail_rate 1 defaults to 500", "/api/json/comments?fail_rate=1", http.StatusInternalServerError, "simulated internal server error", ""},
+		{"fail_rate 0 never fails", "/api/json/comments?status=503&fail_rate=0", http.StatusOK, "", ""},
+		{"invalid status", "/api/json/users?status=99", http.StatusBadRequest, "status must be", ""},
+		{"invalid delay", "/api/xml/users?delay=1h", http.StatusBadRequest, "<message>delay must be between", ""},
+		{"real 404 still works", "/api/json/users/999", http.StatusNotFound, "user 999 not found", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := serve(srv, http.MethodGet, tt.path)
+			if rec.Code != tt.status {
+				t.Errorf("status = %d; want %d", rec.Code, tt.status)
+			}
+			if !strings.Contains(rec.Body.String(), tt.contains) {
+				t.Errorf("body %q does not contain %q", rec.Body.String(), tt.contains)
+			}
+			if got := rec.Header().Get("Retry-After"); got != tt.retryAfter {
+				t.Errorf("Retry-After = %q; want %q", got, tt.retryAfter)
+			}
+		})
+	}
+}
+
+func TestSimulationDelay(t *testing.T) {
+	srv := New(store.New(), nil)
+	start := time.Now()
+	rec := serve(srv, http.MethodGet, "/api/json/users/1?delay=150ms")
+	if elapsed := time.Since(start); elapsed < 150*time.Millisecond {
+		t.Errorf("responded after %s; want at least 150ms", elapsed)
+	}
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d; want %d", rec.Code, http.StatusOK)
+	}
+	if got := rec.Header().Get("X-Mock-Delay"); got != "150ms" {
+		t.Errorf("X-Mock-Delay = %q; want 150ms", got)
+	}
+}
+
+func TestSimulationDelayCancelled(t *testing.T) {
+	srv := New(store.New(), nil)
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	req := httptest.NewRequest(http.MethodGet, "/api/json/users?delay=5s", nil).WithContext(ctx)
+	start := time.Now()
+	srv.ServeHTTP(httptest.NewRecorder(), req)
+	if elapsed := time.Since(start); elapsed > time.Second {
+		t.Errorf("handler kept waiting %s after the client went away", elapsed)
+	}
 }
