@@ -19,6 +19,7 @@ import (
 // @title			Mock API
 // @version		1.0
 // @description	Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.
+// @description	Every route is also served under /secure/api/... behind a Bearer token or X-API-Key check (see the README for the test credentials).
 // @BasePath		/api
 func main() {
 	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stdout, nil)))

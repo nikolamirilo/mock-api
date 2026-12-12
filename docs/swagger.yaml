@@ -130,13 +130,17 @@ definitions:
     type: object
 info:
   contact: {}
-  description: Social media mock API that serves the same dummy data as JSON, XML,
-    CSV or YAML.
+  description: |-
+    Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.
+    Every route is also served under /secure/api/... behind a Bearer token or X-API-Key check (see the README for the test credentials).
   title: Mock API
   version: "1.0"
 paths:
   /{format}/comments:
     get:
+      description: Filter by any field of the item, for example ?userId=1. Repeat
+        a filter (?userId=1&userId=3) to match any of its values. Page with page and
+        limit, or with cursor and limit.
       parameters:
       - description: Response format
         enum:
@@ -148,6 +152,22 @@ paths:
         name: format
         required: true
         type: string
+      - description: Page number, starting at 1
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: Items per page (default 10 when paging)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Cursor from X-Next-Cursor; send an empty value for the first
+          page
+        in: query
+        name: cursor
+        type: string
       produces:
       - application/json
       - application/xml
@@ -156,10 +176,24 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            Link:
+              description: first, prev, next and last page URLs (RFC 8288)
+              type: string
+            X-Next-Cursor:
+              description: Cursor for the next page, when paging by cursor
+              type: string
+            X-Total-Count:
+              description: Number of items that match the filters
+              type: int
           schema:
             items:
               $ref: '#/definitions/model.Comment'
             type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List comments
       tags:
       - comments
@@ -361,6 +395,9 @@ paths:
       - comments
   /{format}/likes:
     get:
+      description: Filter by any field of the item, for example ?userId=1. Repeat
+        a filter (?userId=1&userId=3) to match any of its values. Page with page and
+        limit, or with cursor and limit.
       parameters:
       - description: Response format
         enum:
@@ -372,6 +409,22 @@ paths:
         name: format
         required: true
         type: string
+      - description: Page number, starting at 1
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: Items per page (default 10 when paging)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Cursor from X-Next-Cursor; send an empty value for the first
+          page
+        in: query
+        name: cursor
+        type: string
       produces:
       - application/json
       - application/xml
@@ -380,10 +433,24 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            Link:
+              description: first, prev, next and last page URLs (RFC 8288)
+              type: string
+            X-Next-Cursor:
+              description: Cursor for the next page, when paging by cursor
+              type: string
+            X-Total-Count:
+              description: Number of items that match the filters
+              type: int
           schema:
             items:
               $ref: '#/definitions/model.Like'
             type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List likes
       tags:
       - likes
@@ -584,6 +651,9 @@ paths:
       - likes
   /{format}/messages:
     get:
+      description: Filter by any field of the item, for example ?userId=1. Repeat
+        a filter (?userId=1&userId=3) to match any of its values. Page with page and
+        limit, or with cursor and limit.
       parameters:
       - description: Response format
         enum:
@@ -595,6 +665,22 @@ paths:
         name: format
         required: true
         type: string
+      - description: Page number, starting at 1
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: Items per page (default 10 when paging)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Cursor from X-Next-Cursor; send an empty value for the first
+          page
+        in: query
+        name: cursor
+        type: string
       produces:
       - application/json
       - application/xml
@@ -603,10 +689,24 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            Link:
+              description: first, prev, next and last page URLs (RFC 8288)
+              type: string
+            X-Next-Cursor:
+              description: Cursor for the next page, when paging by cursor
+              type: string
+            X-Total-Count:
+              description: Number of items that match the filters
+              type: int
           schema:
             items:
               $ref: '#/definitions/model.Message'
             type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List messages
       tags:
       - messages
@@ -808,6 +908,9 @@ paths:
       - messages
   /{format}/posts:
     get:
+      description: Filter by any field of the item, for example ?userId=1. Repeat
+        a filter (?userId=1&userId=3) to match any of its values. Page with page and
+        limit, or with cursor and limit.
       parameters:
       - description: Response format
         enum:
@@ -819,6 +922,22 @@ paths:
         name: format
         required: true
         type: string
+      - description: Page number, starting at 1
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: Items per page (default 10 when paging)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Cursor from X-Next-Cursor; send an empty value for the first
+          page
+        in: query
+        name: cursor
+        type: string
       produces:
       - application/json
       - application/xml
@@ -827,10 +946,24 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            Link:
+              description: first, prev, next and last page URLs (RFC 8288)
+              type: string
+            X-Next-Cursor:
+              description: Cursor for the next page, when paging by cursor
+              type: string
+            X-Total-Count:
+              description: Number of items that match the filters
+              type: int
           schema:
             items:
               $ref: '#/definitions/model.Post'
             type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List posts
       tags:
       - posts
@@ -1031,6 +1164,9 @@ paths:
       - posts
   /{format}/users:
     get:
+      description: Filter by any field of the item, for example ?userId=1. Repeat
+        a filter (?userId=1&userId=3) to match any of its values. Page with page and
+        limit, or with cursor and limit.
       parameters:
       - description: Response format
         enum:
@@ -1042,6 +1178,22 @@ paths:
         name: format
         required: true
         type: string
+      - description: Page number, starting at 1
+        in: query
+        minimum: 1
+        name: page
+        type: integer
+      - description: Items per page (default 10 when paging)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Cursor from X-Next-Cursor; send an empty value for the first
+          page
+        in: query
+        name: cursor
+        type: string
       produces:
       - application/json
       - application/xml
@@ -1050,10 +1202,24 @@ paths:
       responses:
         "200":
           description: OK
+          headers:
+            Link:
+              description: first, prev, next and last page URLs (RFC 8288)
+              type: string
+            X-Next-Cursor:
+              description: Cursor for the next page, when paging by cursor
+              type: string
+            X-Total-Count:
+              description: Number of items that match the filters
+              type: int
           schema:
             items:
               $ref: '#/definitions/model.User'
             type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List users
       tags:
       - users

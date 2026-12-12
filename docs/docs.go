@@ -17,6 +17,7 @@ const docTemplate = `{
     "paths": {
         "/{format}/comments": {
             "get": {
+                "description": "Filter by any field of the item, for example ?userId=1. Repeat a filter (?userId=1\u0026userId=3) to match any of its values. Page with page and limit, or with cursor and limit.",
                 "produces": [
                     "application/json",
                     "application/xml",
@@ -40,6 +41,27 @@ const docTemplate = `{
                         "name": "format",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number, starting at 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default 10 when paging)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
+                        "name": "cursor",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -50,6 +72,26 @@ const docTemplate = `{
                             "items": {
                                 "$ref": "#/definitions/model.Comment"
                             }
+                        },
+                        "headers": {
+                            "Link": {
+                                "type": "string",
+                                "description": "first, prev, next and last page URLs (RFC 8288)"
+                            },
+                            "X-Next-Cursor": {
+                                "type": "string",
+                                "description": "Cursor for the next page, when paging by cursor"
+                            },
+                            "X-Total-Count": {
+                                "type": "int",
+                                "description": "Number of items that match the filters"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
                         }
                     }
                 }
@@ -332,6 +374,7 @@ const docTemplate = `{
         },
         "/{format}/likes": {
             "get": {
+                "description": "Filter by any field of the item, for example ?userId=1. Repeat a filter (?userId=1\u0026userId=3) to match any of its values. Page with page and limit, or with cursor and limit.",
                 "produces": [
                     "application/json",
                     "application/xml",
@@ -355,6 +398,27 @@ const docTemplate = `{
                         "name": "format",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number, starting at 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default 10 when paging)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
+                        "name": "cursor",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -365,6 +429,26 @@ const docTemplate = `{
                             "items": {
                                 "$ref": "#/definitions/model.Like"
                             }
+                        },
+                        "headers": {
+                            "Link": {
+                                "type": "string",
+                                "description": "first, prev, next and last page URLs (RFC 8288)"
+                            },
+                            "X-Next-Cursor": {
+                                "type": "string",
+                                "description": "Cursor for the next page, when paging by cursor"
+                            },
+                            "X-Total-Count": {
+                                "type": "int",
+                                "description": "Number of items that match the filters"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
                         }
                     }
                 }
@@ -647,6 +731,7 @@ const docTemplate = `{
         },
         "/{format}/messages": {
             "get": {
+                "description": "Filter by any field of the item, for example ?userId=1. Repeat a filter (?userId=1\u0026userId=3) to match any of its values. Page with page and limit, or with cursor and limit.",
                 "produces": [
                     "application/json",
                     "application/xml",
@@ -670,6 +755,27 @@ const docTemplate = `{
                         "name": "format",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number, starting at 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default 10 when paging)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
+                        "name": "cursor",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -680,6 +786,26 @@ const docTemplate = `{
                             "items": {
                                 "$ref": "#/definitions/model.Message"
                             }
+                        },
+                        "headers": {
+                            "Link": {
+                                "type": "string",
+                                "description": "first, prev, next and last page URLs (RFC 8288)"
+                            },
+                            "X-Next-Cursor": {
+                                "type": "string",
+                                "description": "Cursor for the next page, when paging by cursor"
+                            },
+                            "X-Total-Count": {
+                                "type": "int",
+                                "description": "Number of items that match the filters"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
                         }
                     }
                 }
@@ -962,6 +1088,7 @@ const docTemplate = `{
         },
         "/{format}/posts": {
             "get": {
+                "description": "Filter by any field of the item, for example ?userId=1. Repeat a filter (?userId=1\u0026userId=3) to match any of its values. Page with page and limit, or with cursor and limit.",
                 "produces": [
                     "application/json",
                     "application/xml",
@@ -985,6 +1112,27 @@ const docTemplate = `{
                         "name": "format",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number, starting at 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default 10 when paging)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
+                        "name": "cursor",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -995,6 +1143,26 @@ const docTemplate = `{
                             "items": {
                                 "$ref": "#/definitions/model.Post"
                             }
+                        },
+                        "headers": {
+                            "Link": {
+                                "type": "string",
+                                "description": "first, prev, next and last page URLs (RFC 8288)"
+                            },
+                            "X-Next-Cursor": {
+                                "type": "string",
+                                "description": "Cursor for the next page, when paging by cursor"
+                            },
+                            "X-Total-Count": {
+                                "type": "int",
+                                "description": "Number of items that match the filters"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
                         }
                     }
                 }
@@ -1277,6 +1445,7 @@ const docTemplate = `{
         },
         "/{format}/users": {
             "get": {
+                "description": "Filter by any field of the item, for example ?userId=1. Repeat a filter (?userId=1\u0026userId=3) to match any of its values. Page with page and limit, or with cursor and limit.",
                 "produces": [
                     "application/json",
                     "application/xml",
@@ -1300,6 +1469,27 @@ const docTemplate = `{
                         "name": "format",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Page number, starting at 1",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Items per page (default 10 when paging)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
+                        "name": "cursor",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -1310,6 +1500,26 @@ const docTemplate = `{
                             "items": {
                                 "$ref": "#/definitions/model.User"
                             }
+                        },
+                        "headers": {
+                            "Link": {
+                                "type": "string",
+                                "description": "first, prev, next and last page URLs (RFC 8288)"
+                            },
+                            "X-Next-Cursor": {
+                                "type": "string",
+                                "description": "Cursor for the next page, when paging by cursor"
+                            },
+                            "X-Total-Count": {
+                                "type": "int",
+                                "description": "Number of items that match the filters"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
                         }
                     }
                 }
@@ -2217,7 +2427,7 @@ var SwaggerInfo = &swag.Spec{
 	BasePath:         "/api",
 	Schemes:          []string{},
 	Title:            "Mock API",
-	Description:      "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.",
+	Description:      "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.\nEvery route is also served under /secure/api/... behind a Bearer token or X-API-Key check (see the README for the test credentials).",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

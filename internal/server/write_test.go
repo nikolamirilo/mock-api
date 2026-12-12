@@ -223,3 +223,23 @@ func send(h http.Handler, method, path, contentType, body string) *httptest.Resp
 	h.ServeHTTP(rec, req)
 	return rec
 }
+
+func TestSecureWrites(t *testing.T) {
+	srv := New(store.New(), nil)
+	body := `{"userId":1,"content":"secure"}`
+
+	if rec := send(srv, "POST", "/secure/api/json/posts", "application/json", body); rec.Code != http.StatusUnauthorized {
+		t.Errorf("without credentials = %d; want 401", rec.Code)
+	}
+	req := httptest.NewRequest("POST", "/secure/api/json/posts", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer mock-valid-token")
+	rec := httptest.NewRecorder()
+	srv.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Errorf("with credentials = %d; want 201 (%s)", rec.Code, rec.Body)
+	}
+	if rec := send(srv, "GET", "/api/json/posts?content=secure", "", ""); !strings.Contains(rec.Body.String(), `"secure"`) {
+		t.Errorf("created post not listed by filter: %s", rec.Body)
+	}
+}

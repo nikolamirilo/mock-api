@@ -17,7 +17,7 @@ import (
 // @Success	200		{array}	model.Webhook
 // @Router		/{format}/webhooks [get]
 func (h *Handler) ListWebhooks(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "webhooks", "webhook", h.store.Webhooks.All())
+	writeList(w, r, "webhooks", "webhook", h.store.Webhooks.All(), h.store.Webhooks.ID)
 }
 
 // @Summary	Get a webhook by ID
@@ -122,7 +122,7 @@ func (h *Handler) ListWebhookDeliveries(w http.ResponseWriter, r *http.Request) 
 	if h.hooks != nil {
 		deliveries = h.hooks.Deliveries(hook.ID)
 	}
-	writeList(w, r, "deliveries", "delivery", deliveries)
+	writeList(w, r, "deliveries", "delivery", deliveries, func(d model.Delivery) int { return d.ID })
 }
 
 func (h *Handler) webhookFromPath(w http.ResponseWriter, r *http.Request) (model.Webhook, render.Format, bool) {
