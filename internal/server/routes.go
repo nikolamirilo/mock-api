@@ -31,10 +31,13 @@ func addRoutes(mux *http.ServeMux, h *handler.Handler) {
 	}
 
 	for _, d := range data {
+		// Failure and latency simulation (delay, status, fail_rate, retry_after).
+		wrapped := handler.Simulate(d.handler, nil)
 		// Open route, no credentials needed.
-		mux.HandleFunc("GET "+d.path, d.handler)
-		// Same data behind a Bearer token or API key check.
-		mux.HandleFunc("GET /secure"+d.path, handler.RequireAuth(d.handler))
+		mux.HandleFunc("GET "+d.path, wrapped)
+		// Same data behind a Bearer token or API key check. Auth runs first,
+		// so a missing credential is a 401 before any simulated failure.
+		mux.HandleFunc("GET /secure"+d.path, handler.RequireAuth(wrapped))
 	}
 }
 

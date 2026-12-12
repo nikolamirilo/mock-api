@@ -38,7 +38,7 @@ func run(ctx context.Context) error {
 		Handler:           server.New(store.New()),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
-		WriteTimeout:      10 * time.Second,
+		WriteTimeout:      45 * time.Second, // above handler.MaxDelay so ?delay= can finish
 		IdleTimeout:       60 * time.Second,
 	}
 

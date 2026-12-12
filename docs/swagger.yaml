@@ -130,6 +130,25 @@ paths:
         in: query
         name: cursor
         type: string
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -156,6 +175,14 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List comments
       tags:
       - comments
@@ -177,6 +204,25 @@ paths:
         name: id
         required: true
         type: integer
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -193,6 +239,14 @@ paths:
             $ref: '#/definitions/handler.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Get a comment by ID
@@ -230,6 +284,25 @@ paths:
         in: query
         name: cursor
         type: string
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -256,6 +329,14 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List likes
       tags:
       - likes
@@ -277,6 +358,25 @@ paths:
         name: id
         required: true
         type: integer
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -293,6 +393,14 @@ paths:
             $ref: '#/definitions/handler.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Get a like by ID
@@ -330,6 +438,25 @@ paths:
         in: query
         name: cursor
         type: string
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -356,6 +483,14 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List messages
       tags:
       - messages
@@ -377,6 +512,25 @@ paths:
         name: id
         required: true
         type: integer
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -393,6 +547,14 @@ paths:
             $ref: '#/definitions/handler.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Get a message by ID
@@ -430,6 +592,25 @@ paths:
         in: query
         name: cursor
         type: string
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -456,6 +637,14 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List posts
       tags:
       - posts
@@ -477,6 +666,25 @@ paths:
         name: id
         required: true
         type: integer
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -493,6 +701,14 @@ paths:
             $ref: '#/definitions/handler.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Get a post by ID
@@ -530,6 +746,25 @@ paths:
         in: query
         name: cursor
         type: string
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -556,6 +791,14 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
       summary: List users
       tags:
       - users
@@ -577,6 +820,25 @@ paths:
         name: id
         required: true
         type: integer
+      - description: 'Wait before responding: milliseconds (500) or a duration (500ms,
+          2s), max 30s'
+        in: query
+        name: delay
+        type: string
+      - description: Fail with this status (400-599). Without fail_rate it fails every
+          time
+        in: query
+        name: status
+        type: integer
+      - description: Probability (0-1) of failing with status, or 500 when status
+          is not set
+        in: query
+        name: fail_rate
+        type: number
+      - description: Retry-After seconds on a simulated failure (default 5 for 429)
+        in: query
+        name: retry_after
+        type: integer
       produces:
       - application/json
       - application/xml
@@ -593,6 +855,14 @@ paths:
             $ref: '#/definitions/handler.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Simulated (status=429)
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Simulated (status or fail_rate)
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Get a user by ID

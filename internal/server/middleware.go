@@ -12,7 +12,7 @@ func cors(next http.Handler) http.Handler {
 		w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 		// The "*" wildcard does not cover Authorization, so name it explicitly.
 		w.Header().Set("Access-Control-Allow-Headers", "*, Authorization")
-		w.Header().Set("Access-Control-Expose-Headers", "WWW-Authenticate, Link, X-Total-Count, X-Next-Cursor")
+		w.Header().Set("Access-Control-Expose-Headers", "WWW-Authenticate, Link, X-Total-Count, X-Next-Cursor, Retry-After, X-Mock-Simulated, X-Mock-Delay")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return

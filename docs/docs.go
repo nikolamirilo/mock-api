@@ -62,6 +62,30 @@ const docTemplate = `{
                         "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
                         "name": "cursor",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -90,6 +114,18 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -129,6 +165,30 @@ const docTemplate = `{
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -146,6 +206,18 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -200,6 +272,30 @@ const docTemplate = `{
                         "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
                         "name": "cursor",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -228,6 +324,18 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -267,6 +375,30 @@ const docTemplate = `{
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -284,6 +416,18 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -338,6 +482,30 @@ const docTemplate = `{
                         "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
                         "name": "cursor",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -366,6 +534,18 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -405,6 +585,30 @@ const docTemplate = `{
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -422,6 +626,18 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -476,6 +692,30 @@ const docTemplate = `{
                         "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
                         "name": "cursor",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -504,6 +744,18 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -543,6 +795,30 @@ const docTemplate = `{
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -560,6 +836,18 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -614,6 +902,30 @@ const docTemplate = `{
                         "description": "Cursor from X-Next-Cursor; send an empty value for the first page",
                         "name": "cursor",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -642,6 +954,18 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
@@ -681,6 +1005,30 @@ const docTemplate = `{
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s",
+                        "name": "delay",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Fail with this status (400-599). Without fail_rate it fails every time",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Probability (0-1) of failing with status, or 500 when status is not set",
+                        "name": "fail_rate",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Retry-After seconds on a simulated failure (default 5 for 429)",
+                        "name": "retry_after",
+                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -698,6 +1046,18 @@ const docTemplate = `{
                     },
                     "404": {
                         "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "Simulated (status=429)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Simulated (status or fail_rate)",
                         "schema": {
                             "$ref": "#/definitions/handler.ErrorResponse"
                         }
