@@ -18,8 +18,11 @@ const (
 	maxLimit     = 100
 )
 
-// Query parameters that control paging. Every other query parameter is a field filter.
+// Query parameters that control paging.
 var pagingParams = []string{"page", "limit", "cursor"}
+
+// Query parameters used by other features (failure simulation), which are not filters.
+var otherParams = []string{"delay", "status", "fail_rate", "retry_after"}
 
 // multiValued is implemented by records with fields that hold several values
 // (such as post tags), so that a filter matches when any of the values match.
@@ -74,7 +77,7 @@ func parseListQuery(q url.Values, fields []string) (listQuery, error) {
 	}
 
 	for key, values := range q {
-		if slices.Contains(pagingParams, key) {
+		if slices.Contains(pagingParams, key) || slices.Contains(otherParams, key) {
 			continue
 		}
 		if !slices.Contains(fields, key) {
