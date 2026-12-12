@@ -14,16 +14,31 @@ func addRoutes(mux *http.ServeMux, h *handler.Handler) {
 	mux.HandleFunc("GET /health", health)
 	mux.Handle("GET /swagger/", httpSwagger.Handler())
 
-	mux.HandleFunc("GET /api/{format}/users", handler.Simulate(h.ListUsers, nil))
-	mux.HandleFunc("GET /api/{format}/users/{id}", handler.Simulate(h.GetUser, nil))
-	mux.HandleFunc("GET /api/{format}/posts", handler.Simulate(h.ListPosts, nil))
-	mux.HandleFunc("GET /api/{format}/posts/{id}", handler.Simulate(h.GetPost, nil))
-	mux.HandleFunc("GET /api/{format}/comments", handler.Simulate(h.ListComments, nil))
-	mux.HandleFunc("GET /api/{format}/comments/{id}", handler.Simulate(h.GetComment, nil))
-	mux.HandleFunc("GET /api/{format}/likes", handler.Simulate(h.ListLikes, nil))
-	mux.HandleFunc("GET /api/{format}/likes/{id}", handler.Simulate(h.GetLike, nil))
-	mux.HandleFunc("GET /api/{format}/messages", handler.Simulate(h.ListMessages, nil))
-	mux.HandleFunc("GET /api/{format}/messages/{id}", handler.Simulate(h.GetMessage, nil))
+	data := []struct {
+		path    string
+		handler http.HandlerFunc
+	}{
+		{"/api/{format}/users", h.ListUsers},
+		{"/api/{format}/users/{id}", h.GetUser},
+		{"/api/{format}/posts", h.ListPosts},
+		{"/api/{format}/posts/{id}", h.GetPost},
+		{"/api/{format}/comments", h.ListComments},
+		{"/api/{format}/comments/{id}", h.GetComment},
+		{"/api/{format}/likes", h.ListLikes},
+		{"/api/{format}/likes/{id}", h.GetLike},
+		{"/api/{format}/messages", h.ListMessages},
+		{"/api/{format}/messages/{id}", h.GetMessage},
+	}
+
+	for _, d := range data {
+		// Failure and latency simulation (delay, status, fail_rate, retry_after).
+		wrapped := handler.Simulate(d.handler, nil)
+		// Open route, no credentials needed.
+		mux.HandleFunc("GET "+d.path, wrapped)
+		// Same data behind a Bearer token or API key check. Auth runs first,
+		// so a missing credential is a 401 before any simulated failure.
+		mux.HandleFunc("GET /secure"+d.path, handler.RequireAuth(wrapped))
+	}
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {
