@@ -23,7 +23,7 @@ import "net/http"
 // @Failure		500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router			/{format}/posts [get]
 func (h *Handler) ListPosts(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "posts", "post", h.store.Posts)
+	writeList(w, r, "posts", "post", h.store.Posts.All(), h.store.Posts.ID)
 }
 
 // @Summary	Get a post by ID

@@ -25,12 +25,7 @@ func (e ErrorResponse) CSVRow() []string {
 	return []string{strconv.Itoa(e.Status), e.Message}
 }
 
-func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, c *store.Collection[T]) {
-	writeItems(w, r, name, itemName, c.All(), c.ID)
-}
-
-// writeItems writes a filtered, paged list. id returns an item's ID for cursor paging.
-func writeItems[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, all []T, id func(T) int) {
+func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, all []T, id func(T) int) {
 	f, ok := format(w, r)
 	if !ok {
 		return

@@ -23,7 +23,7 @@ import "net/http"
 // @Failure		500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router			/{format}/likes [get]
 func (h *Handler) ListLikes(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "likes", "like", h.store.Likes)
+	writeList(w, r, "likes", "like", h.store.Likes.All(), h.store.Likes.ID)
 }
 
 // @Summary	Get a like by ID

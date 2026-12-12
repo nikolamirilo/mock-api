@@ -23,7 +23,7 @@ import "net/http"
 // @Failure		500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router			/{format}/comments [get]
 func (h *Handler) ListComments(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "comments", "comment", h.store.Comments)
+	writeList(w, r, "comments", "comment", h.store.Comments.All(), h.store.Comments.ID)
 }
 
 // @Summary	Get a comment by ID

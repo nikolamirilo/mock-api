@@ -23,7 +23,7 @@ import "net/http"
 // @Failure		500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router			/{format}/messages [get]
 func (h *Handler) ListMessages(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "messages", "message", h.store.Messages)
+	writeList(w, r, "messages", "message", h.store.Messages.All(), h.store.Messages.ID)
 }
 
 // @Summary	Get a message by ID

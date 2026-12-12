@@ -23,7 +23,7 @@ import "net/http"
 // @Failure		500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router			/{format}/users [get]
 func (h *Handler) ListUsers(w http.ResponseWriter, r *http.Request) {
-	writeList(w, r, "users", "user", h.store.Users)
+	writeList(w, r, "users", "user", h.store.Users.All(), h.store.Users.ID)
 }
 
 // @Summary	Get a user by ID
