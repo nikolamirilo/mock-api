@@ -25,7 +25,7 @@ func (e ErrorResponse) CSVRow() []string {
 	return []string{strconv.Itoa(e.Status), e.Message}
 }
 
-func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, c store.Collection[T]) {
+func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, itemName string, all []T, id func(T) int) {
 	f, ok := format(w, r)
 	if !ok {
 		return
@@ -37,8 +37,8 @@ func writeList[T render.Record](w http.ResponseWriter, r *http.Request, name, it
 		writeError(w, f, http.StatusBadRequest, err.Error())
 		return
 	}
-	items := filter(c.All(), lq.filters)
-	page, links, nextCursor, err := paginate(items, lq, c.ID, q)
+	items := filter(all, lq.filters)
+	page, links, nextCursor, err := paginate(items, lq, id, q)
 	if err != nil {
 		writeError(w, f, http.StatusBadRequest, err.Error())
 		return

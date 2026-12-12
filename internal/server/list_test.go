@@ -12,7 +12,7 @@ import (
 )
 
 func TestListPagination(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		path  string
@@ -56,7 +56,7 @@ func TestListPagination(t *testing.T) {
 }
 
 func TestListCursor(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	var got []int
 	path := "/api/json/comments?cursor=&limit=4"
@@ -81,7 +81,7 @@ func TestListCursor(t *testing.T) {
 }
 
 func TestListFilters(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		path string
@@ -104,7 +104,7 @@ func TestListFilters(t *testing.T) {
 }
 
 func TestListFiltersOtherFormats(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	rec := serve(srv, http.MethodGet, "/api/xml/posts?userId=3&limit=1")
 	if body := rec.Body.String(); strings.Count(body, "<post>") != 1 || !strings.Contains(body, "<id>3</id>") {
@@ -116,7 +116,7 @@ func TestListFiltersOtherFormats(t *testing.T) {
 }
 
 func TestListErrors(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		path     string

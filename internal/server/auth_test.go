@@ -11,7 +11,7 @@ import (
 )
 
 func TestSecureRoutes(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		name          string
@@ -60,7 +60,7 @@ func TestSecureRoutes(t *testing.T) {
 }
 
 func TestCORSAllowsAuthHeaders(t *testing.T) {
-	rec := serve(New(store.New()), http.MethodOptions, "/secure/api/json/users")
+	rec := serve(New(store.New(), nil), http.MethodOptions, "/secure/api/json/users")
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("status = %d; want %d", rec.Code, http.StatusNoContent)
 	}

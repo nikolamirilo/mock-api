@@ -12,7 +12,7 @@ import (
 )
 
 func TestResources(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	formats := map[string]string{
 		"json": "application/json",
@@ -46,7 +46,7 @@ func TestResources(t *testing.T) {
 }
 
 func TestErrors(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		name     string
@@ -59,7 +59,7 @@ func TestErrors(t *testing.T) {
 		{"invalid id", http.MethodGet, "/api/json/posts/abc", http.StatusBadRequest, `"message": "id must be an integer"`},
 		{"unknown format", http.MethodGet, "/api/toml/users", http.StatusNotFound, "unsupported format"},
 		{"unknown resource", http.MethodGet, "/api/json/groups", http.StatusNotFound, ""},
-		{"method not allowed", http.MethodPost, "/api/json/users", http.StatusMethodNotAllowed, ""},
+		{"method not allowed", http.MethodPatch, "/api/json/users", http.StatusMethodNotAllowed, ""},
 	}
 
 	for _, tt := range tests {
@@ -76,7 +76,7 @@ func TestErrors(t *testing.T) {
 }
 
 func TestUtilityRoutes(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		method string
@@ -105,7 +105,7 @@ func serve(h http.Handler, method, path string) *httptest.ResponseRecorder {
 }
 
 func TestSimulation(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		name       string
@@ -142,7 +142,7 @@ func TestSimulation(t *testing.T) {
 }
 
 func TestSimulationDelay(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 	start := time.Now()
 	rec := serve(srv, http.MethodGet, "/api/json/users/1?delay=150ms")
 	if elapsed := time.Since(start); elapsed < 150*time.Millisecond {
@@ -157,7 +157,7 @@ func TestSimulationDelay(t *testing.T) {
 }
 
 func TestSimulationDelayCancelled(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	req := httptest.NewRequest(http.MethodGet, "/api/json/users?delay=5s", nil).WithContext(ctx)
