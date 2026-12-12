@@ -645,7 +645,7 @@ var SwaggerInfo = &swag.Spec{
 	BasePath:         "/api",
 	Schemes:          []string{},
 	Title:            "Mock API",
-	Description:      "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.",
+	Description:      "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.\nEvery route is also served under /secure/api/... behind a Bearer token or X-API-Key check (see the README for the test credentials).",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

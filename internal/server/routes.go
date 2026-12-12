@@ -14,16 +14,28 @@ func addRoutes(mux *http.ServeMux, h *handler.Handler) {
 	mux.HandleFunc("GET /health", health)
 	mux.Handle("GET /swagger/", httpSwagger.Handler())
 
-	mux.HandleFunc("GET /api/{format}/users", h.ListUsers)
-	mux.HandleFunc("GET /api/{format}/users/{id}", h.GetUser)
-	mux.HandleFunc("GET /api/{format}/posts", h.ListPosts)
-	mux.HandleFunc("GET /api/{format}/posts/{id}", h.GetPost)
-	mux.HandleFunc("GET /api/{format}/comments", h.ListComments)
-	mux.HandleFunc("GET /api/{format}/comments/{id}", h.GetComment)
-	mux.HandleFunc("GET /api/{format}/likes", h.ListLikes)
-	mux.HandleFunc("GET /api/{format}/likes/{id}", h.GetLike)
-	mux.HandleFunc("GET /api/{format}/messages", h.ListMessages)
-	mux.HandleFunc("GET /api/{format}/messages/{id}", h.GetMessage)
+	data := []struct {
+		path    string
+		handler http.HandlerFunc
+	}{
+		{"/api/{format}/users", h.ListUsers},
+		{"/api/{format}/users/{id}", h.GetUser},
+		{"/api/{format}/posts", h.ListPosts},
+		{"/api/{format}/posts/{id}", h.GetPost},
+		{"/api/{format}/comments", h.ListComments},
+		{"/api/{format}/comments/{id}", h.GetComment},
+		{"/api/{format}/likes", h.ListLikes},
+		{"/api/{format}/likes/{id}", h.GetLike},
+		{"/api/{format}/messages", h.ListMessages},
+		{"/api/{format}/messages/{id}", h.GetMessage},
+	}
+
+	for _, d := range data {
+		// Open route, no credentials needed.
+		mux.HandleFunc("GET "+d.path, d.handler)
+		// Same data behind a Bearer token or API key check.
+		mux.HandleFunc("GET /secure"+d.path, handler.RequireAuth(d.handler))
+	}
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {
