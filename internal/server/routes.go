@@ -14,16 +14,16 @@ func addRoutes(mux *http.ServeMux, h *handler.Handler) {
 	mux.HandleFunc("GET /health", health)
 	mux.Handle("GET /swagger/", httpSwagger.Handler())
 
-	mux.HandleFunc("GET /api/{format}/users", h.ListUsers)
-	mux.HandleFunc("GET /api/{format}/users/{id}", h.GetUser)
-	mux.HandleFunc("GET /api/{format}/posts", h.ListPosts)
-	mux.HandleFunc("GET /api/{format}/posts/{id}", h.GetPost)
-	mux.HandleFunc("GET /api/{format}/comments", h.ListComments)
-	mux.HandleFunc("GET /api/{format}/comments/{id}", h.GetComment)
-	mux.HandleFunc("GET /api/{format}/likes", h.ListLikes)
-	mux.HandleFunc("GET /api/{format}/likes/{id}", h.GetLike)
-	mux.HandleFunc("GET /api/{format}/messages", h.ListMessages)
-	mux.HandleFunc("GET /api/{format}/messages/{id}", h.GetMessage)
+	mux.HandleFunc("GET /api/{format}/users", handler.Simulate(h.ListUsers, nil))
+	mux.HandleFunc("GET /api/{format}/users/{id}", handler.Simulate(h.GetUser, nil))
+	mux.HandleFunc("GET /api/{format}/posts", handler.Simulate(h.ListPosts, nil))
+	mux.HandleFunc("GET /api/{format}/posts/{id}", handler.Simulate(h.GetPost, nil))
+	mux.HandleFunc("GET /api/{format}/comments", handler.Simulate(h.ListComments, nil))
+	mux.HandleFunc("GET /api/{format}/comments/{id}", handler.Simulate(h.GetComment, nil))
+	mux.HandleFunc("GET /api/{format}/likes", handler.Simulate(h.ListLikes, nil))
+	mux.HandleFunc("GET /api/{format}/likes/{id}", handler.Simulate(h.GetLike, nil))
+	mux.HandleFunc("GET /api/{format}/messages", handler.Simulate(h.ListMessages, nil))
+	mux.HandleFunc("GET /api/{format}/messages/{id}", handler.Simulate(h.GetMessage, nil))
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {

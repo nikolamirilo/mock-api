@@ -5,8 +5,15 @@ import "net/http"
 // @Summary	List users
 // @Tags		users
 // @Produce	application/json,application/xml,text/csv,application/yaml
-// @Param		format	path	string	true	"Response format"	Enums(json, xml, csv, yaml)
-// @Success	200		{array}	model.User
+// @Param		format		path		string	true	"Response format"	Enums(json, xml, csv, yaml)
+// @Param		delay		query		string	false	"Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s"
+// @Param		status		query		int		false	"Fail with this status (400-599). Without fail_rate it fails every time"
+// @Param		fail_rate	query		number	false	"Probability (0-1) of failing with status, or 500 when status is not set"
+// @Param		retry_after	query		int		false	"Retry-After seconds on a simulated failure (default 5 for 429)"
+// @Success	200			{array}		model.User
+// @Failure	400			{object}	ErrorResponse
+// @Failure	429			{object}	ErrorResponse	"Simulated (status=429)"
+// @Failure	500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router		/{format}/users [get]
 func (h *Handler) ListUsers(w http.ResponseWriter, r *http.Request) {
 	writeList(w, r, "users", "user", h.store.Users.All())
@@ -15,11 +22,17 @@ func (h *Handler) ListUsers(w http.ResponseWriter, r *http.Request) {
 // @Summary	Get a user by ID
 // @Tags		users
 // @Produce	application/json,application/xml,text/csv,application/yaml
-// @Param		format	path		string	true	"Response format"	Enums(json, xml, csv, yaml)
-// @Param		id		path		int		true	"User ID"
-// @Success	200		{object}	model.User
-// @Failure	400		{object}	ErrorResponse
-// @Failure	404		{object}	ErrorResponse
+// @Param		format		path		string	true	"Response format"	Enums(json, xml, csv, yaml)
+// @Param		id			path		int		true	"User ID"
+// @Param		delay		query		string	false	"Wait before responding: milliseconds (500) or a duration (500ms, 2s), max 30s"
+// @Param		status		query		int		false	"Fail with this status (400-599). Without fail_rate it fails every time"
+// @Param		fail_rate	query		number	false	"Probability (0-1) of failing with status, or 500 when status is not set"
+// @Param		retry_after	query		int		false	"Retry-After seconds on a simulated failure (default 5 for 429)"
+// @Success	200			{object}	model.User
+// @Failure	400			{object}	ErrorResponse
+// @Failure	404			{object}	ErrorResponse
+// @Failure	429			{object}	ErrorResponse	"Simulated (status=429)"
+// @Failure	500			{object}	ErrorResponse	"Simulated (status or fail_rate)"
 // @Router		/{format}/users/{id} [get]
 func (h *Handler) GetUser(w http.ResponseWriter, r *http.Request) {
 	writeItem(w, r, "user", h.store.Users.Get)
