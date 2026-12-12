@@ -28,3 +28,8 @@ func (c Collection[T]) Get(id int) (T, error) {
 	}
 	return c.items[i], nil
 }
+
+// ID returns the ID of an item in the collection.
+func (c Collection[T]) ID(item T) int {
+	return c.id(item)
+}

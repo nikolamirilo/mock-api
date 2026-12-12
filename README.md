@@ -36,6 +36,64 @@ Other routes:
 | `/health`             | Health check, returns `ok`         |
 | `/`                   | Redirects to the Swagger UI        |
 
+## Pagination and filtering
+
+List endpoints (`GET /api/{format}/{resource}`) accept query parameters. The response body stays a plain list in every format; paging details come back in headers.
+
+### Filters
+
+Any field of the item can be used as a filter, by its name in the JSON output:
+
+```bash
+curl 'http://localhost:8080/api/json/posts?userId=1'
+curl 'http://localhost:8080/api/json/messages?senderId=1&read=false'
+curl 'http://localhost:8080/api/json/posts?tags=photography'   # matches any one of the post's tags
+curl 'http://localhost:8080/api/json/posts?userId=1&userId=3'  # repeat a filter to match any of its values
+```
+
+Different filters are combined with AND. An unknown field returns `400`.
+
+### Page pagination
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `page`    | `1`     | Page number, starting at 1 |
+| `limit`   | `10`    | Items per page, from 1 to 100 |
+
+Without `page`, `limit` or `cursor`, every matching item is returned. A page past the end returns an empty list.
+
+```bash
+curl -i 'http://localhost:8080/api/json/posts?page=2&limit=3'
+```
+
+```
+X-Total-Count: 8
+Link: <http://localhost:8080/api/json/posts?limit=3&page=1>; rel="first", <http://localhost:8080/api/json/posts?limit=3&page=1>; rel="prev", <http://localhost:8080/api/json/posts?limit=3&page=3>; rel="next", <http://localhost:8080/api/json/posts?limit=3&page=3>; rel="last"
+```
+
+### Cursor pagination
+
+Send `cursor` (empty for the first page) with an optional `limit`. Each response has an `X-Next-Cursor` header and a `rel="next"` link until the last page. Cursors are opaque strings.
+
+```bash
+curl -i 'http://localhost:8080/api/json/comments?cursor=&limit=4'
+curl -i 'http://localhost:8080/api/json/comments?cursor=aWQ6NA&limit=4'
+```
+
+### Response headers
+
+| Header          | Description |
+|-----------------|-------------|
+| `X-Total-Count` | Number of items that match the filters, on every list response |
+| `Link`          | `first`, `prev`, `next` and `last` page URLs ([RFC 8288](https://www.rfc-editor.org/rfc/rfc8288)), when paging. Cursor paging has `first` and `next` only |
+| `X-Next-Cursor` | Cursor for the next page, when paging by cursor |
+
+These headers are exposed through CORS, so browser clients can read them.
+
+Using `page` and `cursor` together, an invalid `page`, `limit` or `cursor`, or an unknown filter returns `400` in the requested format.
+
+## Errors
+
 Errors come back in the requested format, for example `GET /api/xml/users/99`:
 
 ```xml
@@ -102,9 +160,9 @@ docker run -p 8080:8080 mock-api
 ```
 cmd/server/          entrypoint: HTTP server setup and graceful shutdown
 internal/model/      entity types (User, Post, ...) and their CSV representation
-internal/store/      in-memory dummy data, generic Collection[T] with All/Get
+internal/store/      in-memory dummy data, generic Collection[T] with All/Get/ID
 internal/render/     Format interface with one implementation per output format
-internal/handler/    HTTP handlers, one file per resource
+internal/handler/    HTTP handlers, one file per resource; list.go has paging and filters
 internal/server/     routes and middleware (CORS, request logging)
 docs/                generated Swagger spec (do not edit by hand)
 ```
