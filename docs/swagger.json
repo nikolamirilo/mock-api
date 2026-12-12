@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.",
+        "description": "Social media mock API that serves the same dummy data as JSON, XML, CSV or YAML.\nEvery route is also served under /secure/api/... behind a Bearer token or X-API-Key check (see the README for the test credentials).",
         "title": "Mock API",
         "contact": {},
         "version": "1.0"

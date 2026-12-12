@@ -1,7 +1,7 @@
 # Mock API
 
 A small Go service that returns social-media style dummy data in **JSON, XML, CSV or YAML**.
-Use it to test integrations: there's no auth, no database, and no configuration.
+Use it to test integrations: there's no database and no configuration, and auth is optional (see [Optional auth](#optional-auth)).
 
 ## Endpoints
 
@@ -104,6 +104,46 @@ Errors come back in the requested format, for example `GET /api/xml/users/99`:
 </error>
 ```
 
+## Optional auth
+
+Every data route is also served under a `/secure` prefix, which checks for a Bearer token or an API key.
+The open routes stay as they are, so you can point a client at either base URL:
+
+```
+GET /api/{format}/{resource}            no credentials needed
+GET /secure/api/{format}/{resource}     credentials required
+```
+
+The credentials are fixed and public, since they exist only to exercise your client's auth handling:
+
+| Header                                 | Result                     |
+|----------------------------------------|----------------------------|
+| `Authorization: Bearer mock-valid-token`     | `200`, normal response     |
+| `Authorization: Bearer mock-forbidden-token` | `403 Forbidden`            |
+| `X-API-Key: mock-valid-key`            | `200`, normal response     |
+| `X-API-Key: mock-forbidden-key`        | `403 Forbidden`            |
+| Any other token, key or auth scheme    | `401 Unauthorized`         |
+| No credentials                         | `401 Unauthorized`         |
+
+A `401` carries a `WWW-Authenticate: Bearer realm="mock-api"` header (with `error="invalid_token"` when the credentials were wrong).
+If both headers are sent, `Authorization` wins. Auth is checked before the resource lookup, so an unknown id without credentials returns `401`, not `404`.
+Errors come back in the requested format, for example `GET /secure/api/json/users` with no credentials:
+
+```json
+{
+  "status": 401,
+  "message": "missing credentials: send an Authorization: Bearer token or an X-API-Key header"
+}
+```
+
+```bash
+curl -H "Authorization: Bearer mock-valid-token" http://localhost:8080/secure/api/json/users
+```
+
+```bash
+curl -H "X-API-Key: mock-forbidden-key" http://localhost:8080/secure/api/xml/posts/1
+```
+
 ## Examples
 
 ```bash
@@ -162,7 +202,7 @@ cmd/server/          entrypoint: HTTP server setup and graceful shutdown
 internal/model/      entity types (User, Post, ...) and their CSV representation
 internal/store/      in-memory dummy data, generic Collection[T] with All/Get/ID
 internal/render/     Format interface with one implementation per output format
-internal/handler/    HTTP handlers, one file per resource; list.go has paging and filters
+internal/handler/    HTTP handlers, one file per resource; list.go has paging and filters, auth.go the auth check
 internal/server/     routes and middleware (CORS, request logging)
 docs/                generated Swagger spec (do not edit by hand)
 ```
