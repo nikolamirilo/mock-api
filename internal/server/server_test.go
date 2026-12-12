@@ -10,7 +10,7 @@ import (
 )
 
 func TestResources(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	formats := map[string]string{
 		"json": "application/json",
@@ -44,7 +44,7 @@ func TestResources(t *testing.T) {
 }
 
 func TestErrors(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		name     string
@@ -57,7 +57,7 @@ func TestErrors(t *testing.T) {
 		{"invalid id", http.MethodGet, "/api/json/posts/abc", http.StatusBadRequest, `"message": "id must be an integer"`},
 		{"unknown format", http.MethodGet, "/api/toml/users", http.StatusNotFound, "unsupported format"},
 		{"unknown resource", http.MethodGet, "/api/json/groups", http.StatusNotFound, ""},
-		{"method not allowed", http.MethodPost, "/api/json/users", http.StatusMethodNotAllowed, ""},
+		{"method not allowed", http.MethodPatch, "/api/json/users", http.StatusMethodNotAllowed, ""},
 	}
 
 	for _, tt := range tests {
@@ -74,7 +74,7 @@ func TestErrors(t *testing.T) {
 }
 
 func TestUtilityRoutes(t *testing.T) {
-	srv := New(store.New())
+	srv := New(store.New(), nil)
 
 	tests := []struct {
 		method string

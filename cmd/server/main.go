@@ -13,6 +13,7 @@ import (
 
 	"github.com/nikolamirilo/mock-api/internal/server"
 	"github.com/nikolamirilo/mock-api/internal/store"
+	"github.com/nikolamirilo/mock-api/internal/webhook"
 )
 
 // @title			Mock API
@@ -32,9 +33,13 @@ func main() {
 }
 
 func run(ctx context.Context) error {
+	s := store.New()
+	hooks := webhook.New(s.Webhooks.All, webhook.Options{})
+	defer hooks.Wait()
+
 	srv := &http.Server{
 		Addr:              net.JoinHostPort("", port()),
-		Handler:           server.New(store.New()),
+		Handler:           server.New(s, hooks),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
